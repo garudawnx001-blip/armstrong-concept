@@ -89,13 +89,15 @@
     document.addEventListener('visibilitychange', () => { if (!document.hidden) invalidate(); });
 
     /* ---- loop: render only when something changes ---- */
-    let need = true, frames = 0, posterGone = false, ms = [], last = performance.now(), running = false;
-    function invalidate() { need = true; if (!running) { running = true; requestAnimationFrame(loop); } }
+    const manual = !!global.__manual; let fakeNow = 0;
+    const sched = () => { if (!manual) requestAnimationFrame(loop); };
+    let need = true, frames = 0, posterGone = false, ms = [], last = manual ? 0 : performance.now(), running = false;
+    function invalidate() { need = true; if (!running && !manual) { running = true; requestAnimationFrame(loop); } }
     function loop(now) {
       const dt = Math.min(0.05, (now - last) / 1000); last = now;
       if (!visible || document.hidden) { running = false; return; }
       // damped camera
-      const k = 1 - Math.exp(-dt * (reduce ? 30 : 5.5));
+      const k = 1 - Math.exp(-dt * (global.__camRate || (reduce ? 30 : 5.5)));
       if (o.autoRotate && auto > 0 && now - lastInput > 2500 && !reduce) g.th += dt * 0.12 * auto;
       let moving = false;
       ['th', 'ph', 'fit', 'tx', 'ty', 'tz', 'sx'].forEach(key => { const d = g[key] - c[key]; if (Math.abs(d) > 1e-4) { c[key] += d * k; moving = true; } else c[key] = g[key]; });
@@ -103,12 +105,12 @@
       const busy = o.onFrame ? o.onFrame(dt, now / 1000) : false;
       if (moving || busy || need || (o.autoRotate && auto > 0 && !reduce)) {
         apply(); renderer.render(scene, camera); need = false; frames++;
-        if (o.onRendered) o.onRendered(camera, width, height);
-        if (!posterGone && frames >= 2) { posterGone = true; if (o.poster) requestAnimationFrame(() => o.poster.classList.add('gone')); if (o.onLive) o.onLive(); }
+        if (o.onRendered && o.onRendered(camera, width, height)) need = true;
+        if (!posterGone && frames >= 2) { posterGone = true; if (o.poster) setTimeout(() => o.poster.classList.add('gone'), 16); if (o.onLive) o.onLive(); }
         // adaptive resolution: if frames are slow, lower the pixel ratio a step
         const ft = dt * 1000; if (ft > 0) { ms.push(ft); if (ms.length > 45) { const avg = ms.reduce((a, b) => a + b, 0) / ms.length; ms = [];
-          if (avg > 26 && dpr > 1) { dpr = Math.max(1, dpr - 0.25); resize(); } } }
-        requestAnimationFrame(loop);
+          if (!manual && avg > 26 && dpr > 1) { dpr = Math.max(1, dpr - 0.25); resize(); } } }
+        sched();
       } else { running = false; ms = []; }
     }
 
@@ -118,6 +120,7 @@
       setAuto(v) { auto = v; invalidate(); },
       project(v3, out) { const p = v3.clone().project(camera); out.x = (p.x + 1) / 2 * width; out.y = (1 - p.y) / 2 * height; out.z = p.z; return out; },
       renderNow() { apply(); renderer.render(scene, camera); },
+      step(dt) { fakeNow += dt * 1000; need = true; loop(fakeNow); },
       ease, BANDS,
     };
     resize(); apply();
@@ -143,7 +146,26 @@
         legend.hidden = !active.length || !lastNum;
       }
     }
-    function place(viewer, w, h, model) {
+    function place(viewer, w, h, model) { layout(viewer, w, h, model); return fade(); }
+    // opacity is driven per rendered frame (not CSS time) so fades stay smooth in rendered films too
+    function fade() {
+      let busy = false;
+      const numbered = layer.classList.contains('numbered');
+      const tgt = it => [it.dot.classList.contains('on') ? 1 : 0, it.card.classList.contains('on') && !numbered ? 1 : 0];
+      // outgoing labels clear first; incoming ones wait, so two sets never overlap
+      const leaving = items.some(it => { const [td, tc] = tgt(it); return (td === 0 && (it.da || 0) > 0.04) || (tc === 0 && (it.ca || 0) > 0.04); });
+      items.forEach(it => {
+        const [td, tc] = tgt(it);
+        it.da = it.da === undefined ? 0 : it.da; it.ca = it.ca === undefined ? 0 : it.ca;
+        const step = (a, t) => t < a ? (a - t < 0.04 ? t : a + (t - a) * 0.35) : (leaving ? a : (t - a < 0.02 ? t : a + (t - a) * 0.2));
+        const nd = step(it.da, td), nc = step(it.ca, tc);
+        if (nd !== td || nc !== tc) busy = true;
+        if (nd !== it.da) { it.da = nd; it.dot.style.opacity = nd.toFixed(3); }
+        if (nc !== it.ca) { it.ca = nc; it.card.style.opacity = nc.toFixed(3); it.path.style.opacity = nc.toFixed(3); }
+      });
+      return busy;
+    }
+    function layout(viewer, w, h, model) {
       if (!active.length) { layer.classList.remove('numbered'); return; }
       // on-screen bounds of the model
       let minX = 1e9, maxX = -1e9;

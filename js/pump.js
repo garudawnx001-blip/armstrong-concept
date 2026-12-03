@@ -145,7 +145,7 @@
   }
   function onRendered(cam, w, h) {
     order.forEach(n => { const p = parts[n]; p.co.pos.copy(p.obj.position).add(p.anchor); p.co.pos.y += Y0; });
-    C.place(V, w, h, rig);
+    return C.place(V, w, h, rig);
   }
   function onLive() { if (mode === 'overview') { V.setAuto(0); setTimeout(() => mode === 'overview' && V.setAuto(1), 1400); } }
 

@@ -165,7 +165,7 @@
   }
   function onRendered(cam, w, h) {
     partOrder.forEach(n => { const p = parts[n]; p.co.pos.copy(p.obj.position).add(p.anchor); });
-    C.place(V, w, h, ets);
+    return C.place(V, w, h, ets);
   }
   function onLive() { if (mode === 'overview') { V.setAuto(0); setTimeout(() => mode === 'overview' && V.setAuto(1), 1400); } }
 
