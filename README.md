@@ -1,6 +1,6 @@
-# Armstrong concept · GarudawnX
+# Armstrong concept · Growthryders
 
-Unofficial, clearly labelled design concept made by GarudawnX for a pitch. Not affiliated with or endorsed by Armstrong Fluid Technology. No Armstrong logos or photographs are used.
+Unofficial, clearly labelled design concept made by Growthryders for a pitch. Not affiliated with or endorsed by Armstrong Fluid Technology. No Armstrong logos or photographs are used.
 
 - `index.html` home · `pump.html` Design Envelope 4300 · `ets.html` Energy Transfer Station
 - 3D: three.js r128, engineered procedural models (1 unit = 100 mm) built from published submittal dimensions, not manufacturer CAD.

@@ -1,4 +1,4 @@
-/* Engineered machine models for the Armstrong concept site (GarudawnX).
+/* Engineered machine models for the Armstrong concept site (Growthryders).
    Units: 1 scene unit = 100 mm.
    Pump: built from the published Series 4300 4x4x8 submittal (face-to-face 635 mm, 4" ANSI Class 125
    flanges, 215TC frame, max impeller 8.19 in) and ASME B16.1 Class 125 flange data
