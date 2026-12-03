@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Armstrong Concept · GarudawnX</title>
+<meta name="description" content="Unofficial redesign concept by GarudawnX: engineered, interactive 3D of Armstrong Fluid Technology's Design Envelope pump and Energy Transfer Station.">
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+
+<div class="concept" role="note">Unofficial concept by <b>GarudawnX</b> · not affiliated with or endorsed by Armstrong Fluid Technology · 3D models built by GarudawnX from published product data</div>
+
+<!-- onboarding intro -->
+<div class="intro" id="intro" aria-hidden="true">
+  <svg class="ring" viewBox="0 0 200 200"><circle cx="100" cy="100" r="86" /><circle class="r2" cx="100" cy="100" r="70" /></svg>
+  <div class="intro-word"><span>A</span><span>R</span><span>M</span><span>S</span><span>T</span><span>R</span><span>O</span><span>N</span><span>G</span></div>
+  <div class="intro-sub">Intelligent fluid flow</div>
+  <div class="intro-bar"><i id="introBar"></i></div>
+</div>
+
+<header class="nav">
+  <a class="brand" href="#top">Armstrong <small>concept</small></a>
+  <nav aria-label="Sections">
+    <a href="#pump">Design Envelope</a>
+    <a href="#ets">Heat transfer</a>
+    <a href="#products">Products</a>
+    <a href="#specs">Specs</a>
+    <a href="#india">India</a>
+  </nav>
+  <a class="nav-cta" href="https://armstrongfluidtechnology.com/" target="_blank" rel="noopener">Official site ↗</a>
+</header>
+
+<main id="top">
+
+<!-- HERO + scroll story on the engineered 4300 -->
+<section class="story" id="pump">
+  <div class="sticky">
+    <canvas id="pumpCanvas" aria-label="Engineered 3D model of a Design Envelope 4300 vertical in-line pump"></canvas>
+    <div class="labels" id="pumpLabels"></div>
+    <div class="story-copy">
+      <div class="step on" data-step="0">
+        <p class="eyebrow">Design Envelope 4300 · 4×4×8</p>
+        <h1>The pump that<br>thinks for the building.</h1>
+        <p class="lede">Pump, permanent-magnet motor and sensorless controller in one pipe-mounted unit. Scroll to go inside.</p>
+      </div>
+      <div class="step" data-step="1">
+        <p class="eyebrow">Built to the drawing</p>
+        <h2>635 mm face to face.<br>4″ ANSI 125 flanges.</h2>
+        <p class="lede">Eight ⅝″ bolts on a 190.5 mm circle each side. Every dimension here comes from the published 4×4×8 submittal.</p>
+      </div>
+      <div class="step" data-step="2">
+        <p class="eyebrow">Section view</p>
+        <h2>Cut it open.</h2>
+        <p class="lede">Ductile-iron volute, stainless impeller up to Ø 208 mm, sintered silicon-carbide seal, split coupling, permanent-magnet rotor.</p>
+      </div>
+      <div class="step" data-step="3">
+        <p class="eyebrow">Flow path</p>
+        <h2>In-line in, in-line out.</h2>
+        <p class="lede">Water drops into the suction bowl, turns up into the impeller eye, spirals out through the volute and leaves on the same centreline.</p>
+      </div>
+      <div class="step" data-step="4">
+        <p class="eyebrow">Exploded</p>
+        <h2>Seven parts. One envelope.</h2>
+        <p class="lede">The split coupling lets the seal be changed without lifting the motor or touching the pipework.</p>
+      </div>
+      <div class="step" data-step="5">
+        <p class="eyebrow">Envelope control</p>
+        <h2>Slow down when the building does.</h2>
+        <p class="lede">The controller reads the load and trims speed. Pump power falls with roughly the cube of speed.</p>
+      </div>
+    </div>
+    <div class="hud mono" id="pumpHud">4300 · 4×4×8 · 10 hp · 1,800 rpm</div>
+    <div class="scrollhint mono" id="scrollHint">Scroll ↓</div>
+  </div>
+</section>
+
+<!-- numbers -->
+<section class="band numbers">
+  <div class="inner grid4">
+    <div><b class="num" data-to="75">0</b><span>% up to</span><p>energy saving vs constant-speed pumping, as stated for Design Envelope 4300</p></div>
+    <div><b class="num" data-to="60">0</b><span>% up to</span><p>less floor space than base-mounted pump layouts</p></div>
+    <div><b class="num" data-to="25000" data-fmt="int">0</b><span>US gpm</span><p>top of the 4300 range, from 25 gpm (1.5 – 1,500 L/s)</p></div>
+    <div><b class="num" data-to="311" data-pre="$">0</b><span>M USD</span><p>energy savings reported from Design Envelope installs since 2007</p></div>
+  </div>
+</section>
+
+<!-- live energy bench -->
+<section class="band bench" id="energy">
+  <div class="inner bench-grid">
+    <div>
+      <p class="eyebrow">Try it</p>
+      <h2>Building load to pump power</h2>
+      <p class="muted">Move the load. Speed follows the system curve, and the power gap opens up at part load, where buildings spend most of the year.</p>
+      <label class="mono slider-l" for="load"><span>Cooling load</span><span id="loadVal">60%</span></label>
+      <input type="range" id="load" min="30" max="100" value="60">
+      <dl class="kv mono">
+        <dt>Speed</dt><dd id="kSpeed">–</dd>
+        <dt>Head</dt><dd id="kHead">–</dd>
+        <dt>Power, Design Envelope</dt><dd id="kDe">–</dd>
+        <dt>Power, constant speed</dt><dd id="kCs">–</dd>
+      </dl>
+      <p class="save"><b id="kSave">–</b> less pump energy at this load</p>
+      <p class="fine">Illustrative: affinity laws on a 7.5 kW example with 30 % static head. A real study would use the pump's own curves.</p>
+    </div>
+    <svg id="curve" class="curve" viewBox="0 0 520 320" role="img" aria-label="Pump power against flow for constant speed and Design Envelope"></svg>
+  </div>
+</section>
+
+<!-- Energy Transfer Station -->
+<section class="band machine" id="ets">
+  <div class="inner">
+    <div class="machine-head">
+      <div>
+        <p class="eyebrow">Heat transfer · packaged</p>
+        <h2>Energy Transfer Station</h2>
+        <p class="muted">A gasketed plate heat exchanger, duty and standby Design Envelope pumps, headers, valves and a station controller, built and tested on one skid. Hot side red, cold side blue.</p>
+      </div>
+      <div class="seg" role="group" aria-label="Energy Transfer Station view">
+        <button class="btn on" data-ets="assembled">Assembled</button>
+        <button class="btn" data-ets="flow">Flow</button>
+        <button class="btn" data-ets="exploded">Exploded</button>
+      </div>
+    </div>
+    <div class="stage">
+      <canvas id="etsCanvas" aria-label="3D model of a packaged energy transfer station skid"></canvas>
+      <div class="labels" id="etsLabels"></div>
+      <div class="hud mono">Drag to orbit · Pinch or scroll to zoom</div>
+    </div>
+  </div>
+</section>
+
+<!-- products -->
+<section class="band products" id="products">
+  <div class="inner">
+    <p class="eyebrow">Portfolio</p>
+    <h2>Everything that moves water through a building</h2>
+    <div class="cards">
+      <article><img src="img/p-pump.webp" alt="Design Envelope vertical in-line pump render" loading="lazy"><h3>Design Envelope pumps</h3><p>Vertical in-line, end-suction, split-case and permanent-magnet models with on-board sensorless control.</p></article>
+      <article><img src="img/p-ets.webp" alt="Packaged energy transfer station render" loading="lazy"><h3>Heat transfer</h3><p>Plate heat exchangers and the System Envelope Energy Transfer Station for district and building plants.</p></article>
+      <article><img src="img/p-section.webp" alt="Section view of the pump internals" loading="lazy"><h3>Packaged systems</h3><p>Booster packages and factory-built pumping skids that arrive tested and ready to connect.</p></article>
+      <article><img src="img/p-explode.webp" alt="Exploded pump components" loading="lazy"><h3>Parts and service</h3><p>Genuine parts kits, SMART start-up, commissioning and extended warranty programmes.</p></article>
+      <article class="text"><h3>Fire safety</h3><p>Fire pumps and packaged fire systems, including Design Envelope fire pumps.</p></article>
+      <article class="text"><h3>Optimization &amp; automation</h3><p>Active Performance Management and integrated plant controls that keep systems on their best curve after handover.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- spec sheet -->
+<section class="band specs" id="specs">
+  <div class="inner spec-grid">
+    <div>
+      <p class="eyebrow">Spec sheet</p>
+      <h2>Series 4300 · 4×4×8</h2>
+      <p class="muted">Values from the published 60 Hz submittal and ASME B16.1 Class 125 flange tables. The 3D model on this page is built to these numbers.</p>
+    </div>
+    <div class="tables">
+      <table>
+        <caption>Connections</caption>
+        <tr><th>Suction / discharge</th><td>4″ (100 mm)</td></tr>
+        <tr><th>Flange rating</th><td>ANSI 125 / 250</td></tr>
+        <tr><th>Face to face</th><td>25.00″ (635 mm)</td></tr>
+        <tr><th>Class 125 flange OD</th><td>9.00″ (229 mm)</td></tr>
+        <tr><th>Bolt circle · bolts</th><td>7.50″ (190.5 mm) · 8 × ⅝″</td></tr>
+        <tr><th>Gauge ports</th><td>¼″ NPT</td></tr>
+      </table>
+      <table>
+        <caption>Motor options, 1,800 rpm</caption>
+        <tr><th>182TC / 184TC</th><td>3 / 5 hp</td></tr>
+        <tr><th>213TC / 215TC</th><td>7.5 / 10 hp</td></tr>
+        <tr><th>254TC</th><td>15 hp</td></tr>
+        <tr><th>Max impeller</th><td>8.19″ (208 mm)</td></tr>
+      </table>
+      <table>
+        <caption>Pressure and materials</caption>
+        <tr><th>ANSI 125</th><td>175 psig at 60 °C · 100 psig at 149 °C</td></tr>
+        <tr><th>ANSI 250</th><td>375 psig at 38 °C · 275 psig at 149 °C</td></tr>
+        <tr><th>Shaft</th><td>416 stainless steel</td></tr>
+        <tr><th>Coupling</th><td>High-tensile aluminium</td></tr>
+        <tr><th>Seal</th><td>Sintered silicon carbide</td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- India -->
+<section class="band india" id="india">
+  <div class="inner india-grid">
+    <div>
+      <p class="eyebrow">India</p>
+      <h2>Engineered in Bengaluru, too</h2>
+      <p class="muted">Armstrong's Bangalore engineering and capability centre supports products and digital tools worldwide, and the team is showing intelligent HVAC optimisation at ACREX India 2026.</p>
+    </div>
+    <ul class="facts">
+      <li><b>Data centres</b><span>Chilled-water pumping that tracks IT load hour by hour.</span></li>
+      <li><b>Tech parks and offices</b><span>Part-load efficiency where Indian buildings run most of the year.</span></li>
+      <li><b>Hospitals</b><span>Duty and standby redundancy with sensorless control.</span></li>
+      <li><b>BEE efficiency</b><span>High-efficiency permanent-magnet motors for India's energy rules.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="band cta">
+  <div class="inner">
+    <h2>See the real thing</h2>
+    <p class="muted">This page is a design concept. Product information, selection tools and sales contacts are on Armstrong's official website.</p>
+    <a class="btn big" href="https://armstrongfluidtechnology.com/" target="_blank" rel="noopener">armstrongfluidtechnology.com ↗</a>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="inner">
+    <p><b>Concept by GarudawnX.</b> Unofficial redesign made for a pitch. Not affiliated with, endorsed by or produced for Armstrong Fluid Technology. Product names belong to their owner. Figures are taken from Armstrong's public product pages and submittals; the energy bench is illustrative.</p>
+    <p class="mono">3D: engineered procedural models (three.js) built by GarudawnX from published dimensions, not manufacturer CAD.</p>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="js/machines.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

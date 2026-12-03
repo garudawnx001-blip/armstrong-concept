@@ -1,0 +1,54 @@
+<!doctype html><html><head><meta charset="utf-8"><title>film</title>
+<style>html,body{margin:0;background:#0b0d10;overflow:hidden}canvas{display:block}</style></head><body>
+<canvas id="c"></canvas>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="js/machines.js"></script>
+<script>
+const T=THREE,A=AFT,q=new URLSearchParams(location.search);
+const W=+q.get('w')||1080,H=+q.get('h')||1920; const c=document.getElementById('c'); c.style.width=W+'px'; c.style.height=H+'px';
+const S=A.studio(c,{dpr:1,preserve:true,fogNear:40,fogFar:110}); S.renderer.setSize(W,H,false);
+const pump=A.buildPump4300(),Y0=2.33; pump.position.y=Y0; S.scene.add(pump); const PD=pump.userData,CLIP=PD.CLIP;
+const pm=A.MAT.galv(); [-1,1].forEach(s=>{const m=new T.Mesh(new T.CylinderGeometry(4.5*A.IN/2,4.5*A.IN/2,4.2,40,1,true),pm);m.rotation.z=Math.PI/2;m.position.set(s*(PD.dims.HALF+2.35),Y0,0);m.castShadow=true;S.scene.add(m);});
+const scr=A.makeScreen(); PD.screen.material=new T.MeshBasicMaterial({map:scr.tex,clippingPlanes:[CLIP]});
+const ets=A.buildETS(); ets.position.set(0,0,0); ets.visible=false; S.scene.add(ets); const ED=ets.userData;
+const es=A.makeScreen(); ED.parts.panel.obj.userData.screen.material=new T.MeshBasicMaterial({map:es.tex});
+ED.parts.pumps.obj.children.forEach(p=>{const s=A.makeScreen();p.userData.screen.material=new T.MeshBasicMaterial({map:s.tex});p.userData._s=s;});
+const NF=1100,fp=new Float32Array(NF*3),sd=Array.from({length:NF},(_,i)=>((i*0.61803)%1));
+const fg=new T.BufferGeometry();fg.setAttribute('position',new T.BufferAttribute(fp,3));
+const fm=new T.PointsMaterial({color:0x5fd3e6,size:0.08,transparent:true,opacity:0,depthWrite:false,blending:T.AdditiveBlending});
+const fl=new T.Points(fg,fm);fl.position.y=Y0;S.scene.add(fl);
+const cur=[[ED.curves.hotIn,0xff5a4a,1],[ED.curves.hotOut,0xff8a5a,-1],[ED.curves.coldIn,0x5fb8ff,1],[ED.curves.sucHdr,0x5fb8ff,1],[ED.curves.coldOut,0x9fe0ff,-1]].map(([cv,col,dir])=>{const n=220,arr=new Float32Array(n*3),g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(arr,3));const m=new T.PointsMaterial({color:col,size:0.34,transparent:true,opacity:0,depthWrite:false,blending:T.AdditiveBlending});const p=new T.Points(g,m);S.scene.add(p);return{cv,arr,g,m,n,dir};});
+const cam=new T.PerspectiveCamera(W<H?44:30,W/H,0.1,400);
+const ease=x=>(x=Math.max(0,Math.min(1,x)),x*x*(3-2*x)), lerp=(a,b,t)=>a+(b-a)*t, v=new T.Vector3(), lk=new T.Vector3();
+const portrait=W<H, K=1;
+// timeline seconds
+const PK=[ // t, cam pos, look
+ [0,[18,9,22],[0,4.6,0]],[3.0,[13,6,17],[0,4.3,0]],[5.5,[8.5,3.4,10.5],[1.2,2.6,0]],
+ [8.0,[1.5,6,17],[0,4.2,0]],[10.5,[-3,4.4,14.5],[0,2.6,0]],[13.0,[-1,5.5,15.5],[0,3.0,0]],
+ [15.0,[17,11,24],[0,8.0,0]],[17.5,[-15,9,21],[0,6.0,0]],[19.0,[15,8,20],[0,4.6,0]]];
+const EK=[[19.0,[38,24,42],[0,5,0]],[22.5,[28,16,30],[-2,5,0]],[26,[-26,18,32],[0,5,0]]];
+function key(KS,t){let i=0;while(i<KS.length-2&&t>KS[i+1][0])i++;const a=KS[i],b=KS[i+1],u=ease((t-a[0])/(b[0]-a[0]));v.fromArray(a[1]).lerp(new T.Vector3().fromArray(b[1]),u);lk.fromArray(a[2]).lerp(new T.Vector3().fromArray(b[2]),u);if(portrait){const f=KS===EK?0.88:(t<14?0.8:1.0); v.sub(lk).multiplyScalar(f).add(lk);}cam.position.copy(v);cam.lookAt(lk);}
+window.render=function(t){
+  const tmp=new T.Vector3();
+  const onEts=t>=19.0; pump.visible=fl.visible=!onEts; ets.visible=onEts; S.scene.children.forEach(o=>{if(o.isMesh&&o.geometry&&o.geometry.type==='CylinderGeometry'&&o.material===pm)o.visible=!onEts;});
+  if(!onEts){
+    key(PK,t);
+    const cut=ease((t-6.0)/1.6)*(1-ease((t-13.6)/0.9)), flw=ease((t-9.6)/0.8)*(1-ease((t-13.4)/0.8)), ex=ease((t-14.0)/1.8)*(1-ease((t-17.4)/1.3));
+    CLIP.constant=cut>0.002?lerp(4.5,0,cut):999;
+    Object.values(PD.parts).forEach(p=>p.obj.position.copy(p.home).addScaledVector(p.ex,ex));
+    const ld=t>17?lerp(1,0.55,ease((t-17)/1.8)):1, sp=Math.sqrt(0.3+0.7*ld*ld), ang=t*(6+28*sp);
+    PD.parts.impeller.obj.rotation.y=ang; PD.parts.shaft.obj.rotation.y=ang;
+    scr.draw({big:Math.round(1800*sp).toLocaleString('en-IN')+' rpm',rows:[['FLOW',Math.round(ld*100)+' %'],['POWER',(7.5*sp**3).toFixed(1)+' kW'],['MODE','SENSORLESS']],bar:ld});
+    fm.opacity=0.9*flw; for(let i=0;i<NF;i++){const u=(sd[i]+t*0.16)%1;A.pumpFlowPoint(u,sd[(i*7)%NF],tmp,PD.dims);fp[i*3]=tmp.x;fp[i*3+1]=tmp.y;fp[i*3+2]=tmp.z;} fg.attributes.position.needsUpdate=true;
+    cur.forEach(f=>f.m.opacity=0);
+  } else {
+    key(EK,t); const te=t-19; const ex=ease((te-4.5)/1.4)*(1-ease((te-6.2)/0.8));
+    Object.values(ED.parts).forEach(p=>p.obj.position.copy(p.home).addScaledVector(p.ex,ex));
+    const f=ease((te-0.8)/1.0)*(1-ease((te-4.2)/0.5));
+    cur.forEach(F=>{F.m.opacity=0.95*f;for(let i=0;i<F.n;i++){let u=((i*0.61803)+te*0.14)%1;if(F.dir<0)u=1-u;const P=F.cv.getPointAt(u);F.arr[i*3]=P.x+(((i*0.37)%1)-0.5)*0.5;F.arr[i*3+1]=P.y+(((i*0.71)%1)-0.5)*0.5;F.arr[i*3+2]=P.z+(((i*0.13)%1)-0.5)*0.5;}F.g.attributes.position.needsUpdate=true;});
+    es.draw({title:'STATION',big:'7.0 °C',rows:[['RETURN','12.4 °C'],['ΔP','82 kPa'],['PUMP','DUTY A']],bar:0.62});
+    ED.parts.pumps.obj.children.forEach((p,i)=>p.userData._s.draw({big:i?'STANDBY':'1,412',rows:[],bar:i?0:0.6}));
+  }
+  S.renderer.render(S.scene,cam); return true;};
+window.ready=true;
+</script></body></html>
