@@ -30,8 +30,8 @@
   function mats(plane) {
     const f = (o, c) => () => mat(o, c, plane);
     return {
-      casing: f({ color: 0xa3121f, metalness: 0.2, roughness: 0.38 }, 0xa7adb3),     // e-coated ductile iron
-      motor: f({ color: 0xab1523, metalness: 0.25, roughness: 0.34 }, 0xc8cdd2),
+      casing: f({ color: global.__neutral ? 0x3e5871 : 0xa3121f, metalness: 0.2, roughness: 0.38 }, 0xa7adb3),     // e-coated ductile iron
+      motor: f({ color: global.__neutral ? 0x48657f : 0xab1523, metalness: 0.25, roughness: 0.34 }, 0xc8cdd2),
       dark: f({ color: 0x2b3036, metalness: 0.3, roughness: 0.45 }, 0xa7adb3),
       ss: f({ color: 0xdfe3e7, metalness: 1.0, roughness: 0.16 }, 0xeef0f2),          // stainless
       alu: f({ color: 0xc3c9cf, metalness: 0.9, roughness: 0.28 }, 0xe2e5e8),
@@ -533,7 +533,7 @@
       const key = JSON.stringify(s); if (key === last) return false; last = key;
       x.fillStyle = '#05090c'; x.fillRect(0, 0, w, h);
       x.fillStyle = '#0f1a20'; x.fillRect(0, 0, w, 56);
-      x.fillStyle = '#7fd3e6'; x.font = '600 26px Archivo, Arial, sans-serif'; x.fillText(s.title || 'DESIGN ENVELOPE', 22, 38);
+      x.fillStyle = '#7fd3e6'; x.font = '600 26px Archivo, Arial, sans-serif'; x.fillText(s.title || (global.__neutral ? 'SMART PUMP' : 'DESIGN ENVELOPE'), 22, 38);
       x.fillStyle = s.led || '#4be08a'; x.beginPath(); x.arc(w - 30, 28, 9, 0, 7); x.fill();
       x.fillStyle = '#eef1f3'; x.font = '600 76px Archivo, Arial, sans-serif'; x.fillText(s.big, 22, 146);
       x.font = '400 28px Archivo, Arial, sans-serif';
