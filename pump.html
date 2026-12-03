@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Design Envelope 4300 · Armstrong concept</title>
+<meta name="description" content="Unofficial GarudawnX concept: an engineered, interactive 3D Design Envelope 4300 vertical in-line pump with section, flow, exploded and control views.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#ffffff">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<script>function pickPoster(i){var r=i.parentElement.getBoundingClientRect(),a=r.width/Math.max(1,r.height);i.src=i.dataset.src+"-"+(a<0.8?"p":a<1.25?"s":"w")+".webp"}</script>
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<div class="strip">Unofficial design concept by <b>GarudawnX</b>, not affiliated with or endorsed by Armstrong Fluid Technology.</div>
+<header class="nav">
+  <a class="brand" href="index.html">Armstrong <small>concept</small></a>
+  <nav aria-label="Main">
+    <a href="pump.html" aria-current="page">Design Envelope pump</a>
+    <a href="ets.html">Energy Transfer Station</a>
+    <a href="index.html#products">Products</a>
+    <a href="index.html#technology">Technology</a>
+    <a href="index.html#india">India</a>
+  </nav>
+  <a class="pill official" href="https://armstrongfluidtechnology.com/" target="_blank" rel="noopener">Official site</a>
+  <button class="pill menu-btn" aria-expanded="false" aria-label="Open menu">Menu</button>
+</header>
+
+<main>
+<section class="machine">
+  <div class="wrap vgrid">
+    <div class="stage" id="stage">
+      <img class="poster" data-src="img/pump" alt="" fetchpriority="high"><script>pickPoster(document.currentScript.previousElementSibling)</script>
+      <canvas id="c" aria-label="Interactive 3D model of a Design Envelope 4300 vertical in-line pump"></canvas>
+      <div class="callouts"></div>
+      <span class="hint">Drag to turn · pinch to zoom</span>
+      <div class="tools">
+        <button class="icon-btn" id="zout" aria-label="Zoom out">−</button>
+        <button class="icon-btn" id="zin" aria-label="Zoom in">+</button>
+        <button class="icon-btn" id="zreset" aria-label="Reset view"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4h4"/></svg></button>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <p class="kicker">Design Envelope 4300 · 4×4×8</p>
+        <h1>The pump that runs itself.</h1>
+      </div>
+      <div class="modes" id="modes" role="group" aria-label="View">
+        <button class="mode" data-mode="overview">Overview</button>
+        <button class="mode" data-mode="dims">Dimensions</button>
+        <button class="mode" data-mode="section">Section</button>
+        <button class="mode" data-mode="flow">Flow</button>
+        <button class="mode" data-mode="exploded">Exploded</button>
+        <button class="mode" data-mode="control">Control</button>
+      </div>
+      <ol class="marks" id="marks" hidden aria-label="Labels on the model"></ol>
+      <div class="detail">
+        <div data-pane="overview">
+          <p>Vertical in-line pump, permanent-magnet motor and sensorless controller in one pipe-mounted unit. Shown here as a 4×4×8 with a 10 hp motor.</p>
+          <ul class="facts">
+            <li><span>Configuration</span><span>Vertical in-line</span></li>
+            <li><span>Size</span><span>4×4×8</span></li>
+            <li><span>Motor</span><span>10 hp permanent magnet · 215TC</span></li>
+            <li><span>Speed</span><span>1,800 rpm</span></li>
+            <li><span>Flanges</span><span>4″ ANSI 125 / 250</span></li>
+            <li><span>Series range</span><span>25 – 25,000 US gpm</span></li>
+          </ul>
+        </div>
+        <div data-pane="dims" hidden>
+          <h2>Built to the drawing</h2>
+          <p>Every main dimension on this model comes from the published 4×4×8 submittal and the ASME B16.1 Class 125 flange table.</p>
+          <ul class="facts">
+            <li><span>Face to face</span><span>635 mm (25.00″)</span></li>
+            <li><span>Flange outside diameter</span><span>229 mm (9.00″)</span></li>
+            <li><span>Bolt circle</span><span>190.5 mm (7.50″)</span></li>
+            <li><span>Bolts per flange</span><span>8 × ⅝″</span></li>
+            <li><span>Flange thickness</span><span>24 mm (0.94″)</span></li>
+            <li><span>Motor diameter</span><span>308 mm (12.13″)</span></li>
+            <li><span>Maximum impeller</span><span>208 mm (8.19″)</span></li>
+          </ul>
+        </div>
+        <div data-pane="section" hidden>
+          <h2>Cut through the centreline</h2>
+          <p>The section plane sweeps through the pump. The cut faces are hatched, so you can read wall thickness the way you would on a drawing.</p>
+          <ul class="facts">
+            <li><span>Casing</span><span>Ductile iron, e-coated</span></li>
+            <li><span>Shaft</span><span>416 stainless steel</span></li>
+            <li><span>Seal faces</span><span>Sintered silicon carbide</span></li>
+            <li><span>Coupling</span><span>High-tensile aluminium, split</span></li>
+            <li><span>Rotor</span><span>Permanent magnet</span></li>
+          </ul>
+        </div>
+        <div data-pane="flow" hidden>
+          <h2>In-line in, in-line out</h2>
+          <p>Water drops into the suction bowl, turns up into the impeller eye, spirals out through the volute and leaves on the same centreline it came in on. That is why the pump can hang in the pipework instead of sitting on a base.</p>
+          <div class="legend"><span><i style="background:#1f6fd0"></i>Water path</span></div>
+        </div>
+        <div data-pane="exploded" hidden>
+          <h2>Eight parts, one envelope</h2>
+          <p>Tap a part to fly to it.</p>
+          <ul class="parts">
+            <li><button data-part="controller"><b>Integrated controller</b><small>Sensorless variable speed · UL Type 12 / 4X</small></button></li>
+            <li><button data-part="motor"><b>Permanent-magnet motor</b><small>10 hp · 215TC frame · Ø 308 mm</small></button></li>
+            <li><button data-part="stool"><b>Motor bracket</b><small>Two guarded service windows</small></button></li>
+            <li><button data-part="shaft"><b>Shaft + split coupling</b><small>Seal service without lifting the motor</small></button></li>
+            <li><button data-part="seal"><b>Mechanical seal</b><small>Sintered silicon-carbide faces</small></button></li>
+            <li><button data-part="cover"><b>Casing cover</b><small>Holds the seal on the shaft line</small></button></li>
+            <li><button data-part="impeller"><b>Impeller</b><small>Closed · Ø 208 mm max</small></button></li>
+            <li><button data-part="casing"><b>Volute casing</b><small>Ductile iron · 635 mm face to face</small></button></li>
+          </ul>
+        </div>
+        <div data-pane="control" hidden>
+          <h2>Slow down when the building does</h2>
+          <p>The controller works out flow and head from motor power and speed, then trims speed to the load. Pump power falls with roughly the cube of speed.</p>
+          <div class="slider">
+            <label for="load"><span>Building load</span><b id="vLoad">80%</b></label>
+            <input type="range" id="load" min="30" max="100" value="80">
+          </div>
+          <ul class="facts">
+            <li><span>Pump speed</span><span id="vRpm">–</span></li>
+            <li><span>Power, Design Envelope</span><span id="vDe">–</span></li>
+            <li><span>Power, constant speed</span><span id="vCs">–</span></li>
+            <li><span>Pump energy saved</span><span id="vSave">–</span></li>
+          </ul>
+          <p class="fine">Illustrative: affinity laws on a 7.5 kW example with 30% static head.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>How water moves through it</h2>
+      <p>Four stages, one pipe axis. The model above follows the same path in the Flow view.</p>
+    </div>
+    <ol class="steps">
+      <li><b>Suction</b><p>Water arrives through the 4″ suction flange and drops into the bowl under the impeller.</p></li>
+      <li><b>Eye</b><p>It turns upward into the eye of the impeller, where the vanes pick it up.</p></li>
+      <li><b>Volute</b><p>Flung outward, it slows in the widening spiral of the volute and its speed becomes pressure.</p></li>
+      <li><b>Discharge</b><p>It leaves through the 4″ discharge flange, on the same centreline it came in on.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="band soft">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Series 4300 · 4×4×8</h2>
+      <p>Values from the published 60 Hz submittal and ASME B16.1 Class 125 flange tables.</p>
+    </div>
+    <div class="spec">
+      <table>
+        <caption>Connections</caption>
+        <tr><th>Suction / discharge</th><td>4″ (100 mm)</td></tr>
+        <tr><th>Flange rating</th><td>ANSI 125 / 250</td></tr>
+        <tr><th>Face to face</th><td>25.00″ (635 mm)</td></tr>
+        <tr><th>Class 125 flange OD</th><td>9.00″ (229 mm)</td></tr>
+        <tr><th>Bolt circle</th><td>7.50″ · 8 × ⅝″</td></tr>
+        <tr><th>Gauge ports</th><td>¼″ NPT</td></tr>
+      </table>
+      <table>
+        <caption>Motor options, 1,800 rpm</caption>
+        <tr><th>182TC / 184TC</th><td>3 / 5 hp</td></tr>
+        <tr><th>213TC / 215TC</th><td>7.5 / 10 hp</td></tr>
+        <tr><th>254TC</th><td>15 hp</td></tr>
+        <tr><th>Max impeller</th><td>8.19″ (208 mm)</td></tr>
+      </table>
+      <table>
+        <caption>Pressure and materials</caption>
+        <tr><th>ANSI 125</th><td>175 psig at 60 °C</td></tr>
+        <tr><th>ANSI 250</th><td>375 psig at 38 °C</td></tr>
+        <tr><th>Shaft</th><td>416 stainless</td></tr>
+        <tr><th>Coupling</th><td>High-tensile aluminium</td></tr>
+        <tr><th>Seal</th><td>Sintered SiC</td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap next">
+    <div>
+      <p class="kicker">Next machine</p>
+      <h2>Energy Transfer Station</h2>
+    </div>
+    <a class="pill solid" href="ets.html">Open the station</a>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p><b>Concept by GarudawnX.</b> Unofficial redesign made for a pitch. Not affiliated with, endorsed by or produced for Armstrong Fluid Technology. Product names belong to their owner. Figures are from Armstrong's public product pages and submittals; energy figures are illustrative.</p>
+    <p>3D models are engineered procedural models built by GarudawnX from published dimensions, not manufacturer CAD.</p>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="js/machines.js"></script>
+<script src="js/viewer.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/pump.js"></script>
+</body>
+</html>

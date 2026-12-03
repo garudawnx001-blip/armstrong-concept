@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Energy Transfer Station · Armstrong concept</title>
+<meta name="description" content="Unofficial GarudawnX concept: an engineered, interactive 3D packaged Energy Transfer Station: plate heat exchanger, duty/standby pumps, controls, counter-flow and maintenance views.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#ffffff">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<script>function pickPoster(i){var r=i.parentElement.getBoundingClientRect(),a=r.width/Math.max(1,r.height);i.src=i.dataset.src+"-"+(a<0.8?"p":a<1.25?"s":"w")+".webp"}</script>
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<div class="strip">Unofficial design concept by <b>GarudawnX</b>, not affiliated with or endorsed by Armstrong Fluid Technology.</div>
+<header class="nav">
+  <a class="brand" href="index.html">Armstrong <small>concept</small></a>
+  <nav aria-label="Main">
+    <a href="pump.html">Design Envelope pump</a>
+    <a href="ets.html" aria-current="page">Energy Transfer Station</a>
+    <a href="index.html#products">Products</a>
+    <a href="index.html#technology">Technology</a>
+    <a href="index.html#india">India</a>
+  </nav>
+  <a class="pill official" href="https://armstrongfluidtechnology.com/" target="_blank" rel="noopener">Official site</a>
+  <button class="pill menu-btn" aria-expanded="false" aria-label="Open menu">Menu</button>
+</header>
+
+<main>
+<section class="machine">
+  <div class="wrap vgrid">
+    <div class="stage" id="stage">
+      <img class="poster" data-src="img/ets" alt="" fetchpriority="high"><script>pickPoster(document.currentScript.previousElementSibling)</script>
+      <canvas id="c" aria-label="Interactive 3D model of a packaged Energy Transfer Station"></canvas>
+      <div class="callouts"></div>
+      <span class="hint">Drag to turn · pinch to zoom</span>
+      <div class="tools">
+        <button class="icon-btn" id="zout" aria-label="Zoom out">−</button>
+        <button class="icon-btn" id="zin" aria-label="Zoom in">+</button>
+        <button class="icon-btn" id="zreset" aria-label="Reset view"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4h4"/></svg></button>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <p class="kicker">Heat transfer · packaged</p>
+        <h1>Energy Transfer Station</h1>
+      </div>
+      <div class="modes" id="modes" role="group" aria-label="View">
+        <button class="mode" data-mode="overview">Overview</button>
+        <button class="mode" data-mode="hx">Heat exchanger</button>
+        <button class="mode" data-mode="section">Section</button>
+        <button class="mode" data-mode="flow">Flow</button>
+        <button class="mode" data-mode="pumps">Pumps</button>
+        <button class="mode" data-mode="controls">Controls</button>
+        <button class="mode" data-mode="exploded">Exploded</button>
+      </div>
+      <ol class="marks" id="marks" hidden aria-label="Labels on the model"></ol>
+      <div class="detail">
+        <div data-pane="overview">
+          <p>Hands heat from a district or central plant loop to a building loop without mixing the two. Exchanger, pumps, valves, instruments and controller arrive built and tested on one skid.</p>
+          <ul class="facts">
+            <li><span>Exchanger</span><span>Gasketed plate and frame</span></li>
+            <li><span>Pumps</span><span>2 × Design Envelope 4300, duty + standby</span></li>
+            <li><span>Connections</span><span>4″ flanged, primary and secondary</span></li>
+            <li><span>Control</span><span>Supply temperature + differential pressure</span></li>
+            <li><span>Skid</span><span>4.5 m × 1.5 m (model)</span></li>
+          </ul>
+          <p class="fine">This model is an illustrative 4″ configuration. Real stations are sized to each project.</p>
+        </div>
+        <div data-pane="hx" hidden>
+          <h2>Plate and frame</h2>
+          <p>Pressed stainless plates hang from the carrying bar between a fixed frame plate and a moving pressure plate. Tie rods squeeze the pack until the gaskets seal. Need more capacity later? Add plates.</p>
+          <ul class="facts">
+            <li><span>Plates in this model</span><span>41</span></li>
+            <li><span>Plate pattern</span><span>Chevron, pressed</span></li>
+            <li><span>Nozzles</span><span>4, all on the frame plate</span></li>
+            <li><span>Tie rods</span><span>8</span></li>
+          </ul>
+        </div>
+        <div data-pane="section" hidden>
+          <h2>Inside the pack</h2>
+          <p>Cut across the plates and the channels show: hot, cold, hot, cold. Every plate has primary water on one face and building water on the other, flowing in opposite directions.</p>
+          <div class="legend"><span><i style="background:#d8424b"></i>Primary (hot)</span><span><i style="background:#2f7fd0"></i>Secondary (building)</span></div>
+        </div>
+        <div data-pane="flow" hidden>
+          <h2>Counter-flow</h2>
+          <p>Primary water enters at the top and leaves at the bottom. Building water is pumped in at the bottom and leaves at the top. Running the two against each other lets the building side come out close to the primary supply temperature.</p>
+          <div class="legend"><span><i style="background:#d8424b"></i>Primary loop</span><span><i style="background:#2f7fd0"></i>Building loop</span></div>
+        </div>
+        <div data-pane="pumps" hidden>
+          <h2>Duty and standby</h2>
+          <p>Two Design Envelope pumps sit in parallel on the building side. One runs; the other waits behind its check valve. The controllers share the load and swap duty so both pumps age evenly.</p>
+          <ul class="facts">
+            <li><span>Pump</span><span>Design Envelope 4300 · 4×4×8</span></li>
+            <li><span>Arrangement</span><span>Parallel, duty + standby</span></li>
+            <li><span>Isolation</span><span>Butterfly valves both sides</span></li>
+            <li><span>Back-flow</span><span>Wafer check on each discharge</span></li>
+          </ul>
+        </div>
+        <div data-pane="controls" hidden>
+          <h2>What keeps it steady</h2>
+          <p>The station controller reads secondary supply temperature and opens or closes the primary control valve to hold it. Pump speed follows differential pressure, so the building gets the flow it asks for and no more.</p>
+          <ul class="facts">
+            <li><span>Primary control valve</span><span>2-way, electric actuator</span></li>
+            <li><span>Temperature</span><span>Supply and return, both loops</span></li>
+            <li><span>Pressure</span><span>Suction and discharge headers</span></li>
+            <li><span>Building link</span><span>BACnet / Modbus to the BMS</span></li>
+          </ul>
+        </div>
+        <div data-pane="exploded" hidden>
+          <h2>Opened for service</h2>
+          <p>The tie rods come out, the pressure plate rolls back and the plates spread along the carrying bar, exactly how a technician opens the pack to clean it. Tap a module to fly to it.</p>
+          <ul class="parts">
+            <li><button data-part="hx"><b>Plate heat exchanger</b><small>Frame, pressure plate, 41 plates, 8 tie rods</small></button></li>
+            <li><button data-part="pumps"><b>Duty + standby pumps</b><small>2 × Design Envelope 4300</small></button></li>
+            <li><button data-part="valves"><b>Valves and instruments</b><small>Control valve, isolation, checks, strainer, sensors</small></button></li>
+            <li><button data-part="primary"><b>Primary connections</b><small>Supply and return to the plant</small></button></li>
+            <li><button data-part="secondary"><b>Secondary piping</b><small>Headers and long-radius elbows</small></button></li>
+            <li><button data-part="panel"><b>Station controller</b><small>Touch panel, BMS link</small></button></li>
+            <li><button data-part="skid"><b>Skid base</b><small>Channel frame, one crane lift</small></button></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>One lift, one connection set</h2>
+      <p>A packaged station replaces a field-built plant room assembly with a single tested unit.</p>
+    </div>
+    <ol class="steps">
+      <li><b>Built in the factory</b><p>Exchanger, pumps, valves, instruments and wiring are assembled on the skid.</p></li>
+      <li><b>Tested before it ships</b><p>Pressure-tested and checked as one unit, not piece by piece on site.</p></li>
+      <li><b>Set and connect</b><p>Crane it in, bolt up four flanged connections, land power and the BMS cable.</p></li>
+      <li><b>Run on its own</b><p>The controller holds supply temperature and pump speed tracks the building.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="band soft">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Where it fits</h2>
+      <p>Anywhere one loop has to hand heat to another without mixing.</p>
+    </div>
+    <div class="cols3">
+      <article><h3>District energy</h3><p>Each connected building gets its own station between the network and its internal loop.</p></article>
+      <article><h3>Chilled-water plants</h3><p>Separates a high-pressure plant loop from the building side in tall towers.</p></article>
+      <article><h3>Data centres and campuses</h3><p>Duty and standby pumping with tight supply-temperature control.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap next">
+    <div>
+      <p class="kicker">Previous machine</p>
+      <h2>Design Envelope 4300</h2>
+    </div>
+    <a class="pill solid" href="pump.html">Open the pump</a>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p><b>Concept by GarudawnX.</b> Unofficial redesign made for a pitch. Not affiliated with, endorsed by or produced for Armstrong Fluid Technology. Product names belong to their owner. Figures are from Armstrong's public product pages and submittals; energy figures are illustrative.</p>
+    <p>3D models are engineered procedural models built by GarudawnX from published dimensions, not manufacturer CAD.</p>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="js/machines.js"></script>
+<script src="js/viewer.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/ets.js"></script>
+</body>
+</html>
